@@ -381,7 +381,7 @@ fn main() -> Result<()> {
         set_caption(main);
         let square = DWMWCP_DONOTROUND;
         _ = DwmSetWindowAttribute(main, DWMWA_WINDOW_CORNER_PREFERENCE, &square as *const _ as _, 4);
-        let dpi = GetDpiForWindow(main) as i32;
+        let dpi = (GetDpiForWindow(main) as f32 * 1.2) as i32;
         // grids.ini's tree width is at the DPI it was saved at, and the window is made on the primary monitor first:
         // taken to this DPI here, the hidden move to its saved place below (WM_DPICHANGED) brings it back exactly
         let win_dpi = || {
