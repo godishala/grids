@@ -1,0 +1,37 @@
+name: Build Custom Grids
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust GNU toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-gnu
+          toolchain: stable-x86_64-pc-windows-gnu
+
+      - name: Install MSYS2 binutils
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          install: mingw-w64-x86_64-binutils
+
+      - name: Build grids.exe
+        shell: cmd
+        run: |
+          set PATH=C:\msys64\mingw64\bin;%PATH%
+          cargo build --release --target x86_64-pc-windows-gnu
+          copy /y target\x86_64-pc-windows-gnu\release\grids.exe grids.exe
+
+      - name: Upload grids.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: grids-custom-exe
+          path: grids.exe
