@@ -584,7 +584,7 @@ pub(crate) extern "system" fn main_proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARA
                 ctrl_hint_off();
                 kids_cancel();
                 close_tour(false); // measured for the old DPI
-                let dpi = (wp.0 & 0xffff) as i32;
+                let dpi = (((wp.0 & 0xffff) as i32) as f32 * 1.2) as i32;
                 app(|a| {
                     a.s.side = side_at(a.s.side, a.dpi, dpi);
                     (a.dpi, a.s.side_dpi) = (dpi, dpi);
